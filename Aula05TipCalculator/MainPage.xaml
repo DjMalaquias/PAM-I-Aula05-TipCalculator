@@ -15,7 +15,7 @@
 
             <Entry
                 x:Name="RefeicaoEntry"
-                Placeholder="Digite aqui o valor da refeicao"
+                Placeholder="Total da Conta"
                 Keyboard="Numeric"/>
             </HorizontalStackLayout>
 
@@ -25,9 +25,17 @@
 
             <Entry
                 x:Name="PorcentagemEntry"
-                Placeholder="Digite a porcentagem da gorjeta"
+                Placeholder="15%"
                 VerticalTextAlignment="Center"/>
             </HorizontalStackLayout>
+
+            <Slider
+                Minimum="10"
+                Maximum="100"
+                SemanticProperties.Description="Porcentagem da Gorjeta"
+                ValueChanged="Slider_ValueChanged"
+                WidthRequest="150"
+                HorizontalOptions="Start"/>
 
             <HorizontalStackLayout>
             <Label

@@ -1,4 +1,6 @@
-﻿namespace Aula05TipCalculator
+﻿using System.Diagnostics;
+
+namespace Aula05TipCalculator
 {
     public partial class MainPage : ContentPage
     {
@@ -9,25 +11,37 @@
            InitializeComponent();
         }
 
-        public object PorcentagemGorjetaEntry { get; private set; }
-
         private void CalcularConta_Clicked(object sender, EventArgs e)
         {
-            double valorRefeicao = Convert.ToDouble(RefeicaoEntry.Text);
-            double PorcentagemGorjeta = Convert.ToDouble(PorcentagemEntry.Text);
-            int qtdPessoas = Int32.Parse(QtdPessoasEntry.Text);
+            try
+            {
+                double valorRefeicao = Convert.ToDouble(RefeicaoEntry.Text);
+                double PorcentagemGorjeta = Convert.ToDouble(PorcentagemEntry.Text);
+                int qtdPessoas = Int32.Parse(QtdPessoasEntry.Text);
 
-            double valorGorjeta = valorRefeicao * (PorcentagemGorjeta / 100);
-            double valorTotal = valorRefeicao + valorGorjeta;
-            double valorPorPessoa = valorTotal / qtdPessoas;
+                double valorGorjeta = valorRefeicao * (PorcentagemGorjeta / 100);
+                double valorTotal = valorRefeicao + valorGorjeta;
+                double valorPorPessoa = valorTotal / qtdPessoas;
 
-            GorjetaEntry.Text = GorjetaEntry.ToString();
-            ValoTotalContaEntry.Text = valorTotal.ToString();
-            ValorTotalPessoaEntry.Text = valorPorPessoa.ToString();
+                GorjetaEntry.Text = valorGorjeta.ToString("C");
+                ValoTotalContaEntry.Text = valorTotal.ToString("C");
+                ValorTotalPessoaEntry.Text = valorPorPessoa.ToString("C");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.ToString());
+            }
+            
+        }
+
+        private void Slider_ValueChanged(object sender, ValueChangedEventArgs e)
+        {
+            double value = e.NewValue;
+            PorcentagemEntry.Text = value.ToString();
         }
         
 
 
             
-        }
+    }
 }
